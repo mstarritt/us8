@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>US8 - Game Hub & Search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>US8</h1>
+    <form id="searchForm">
+      <input type="text" id="searchBox" placeholder="Search the web..." />
+      <button type="submit">🔍</button>
+    </form>
+  </header>
+
+  <main>
+    <section id="gameSection">
+      <h2>Games</h2>
+      <div id="gamesList">
+        <!-- Games will be loaded here -->
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+style.css
+css
+Copy code
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #f0f0f0;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #333;
+  color: white;
+  padding: 20px;
+}
+
+#searchBox {
+  width: 300px;
+  padding: 10px;
+  font-size: 16px;
+}
+
+#gamesList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 20px;
+}
+
+.game-card {
+  background: white;
+  padding: 10px;
+  margin: 10px;
+  width: 200px;
+  border: 1px solid #ccc;
+}
+script.js
+javascript
+Copy code
+// Handle search form
+document.getElementById('searchForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const query = document.getElementById('searchBox').value;
+  window.open(`https://www.duckduckgo.com/?q=${encodeURIComponent(query)}`, '_blank');
+});
+
+// Example game list
+const games = [
+  {
+    name: '2048',
+    url: 'https://play2048.co/',
+  },
+  {
+    name: 'Tic Tac Toe',
+    url: 'https://example.com/tic-tac-toe.html',
+  }
+];
+
+function loadGames() {
+  const container = document.getElementById('gamesList');
+  games.forEach(game => {
+    const card = document.createElement('div');
+    card.className = 'game-card';
+    card.innerHTML = `
+      <h3>${game.name}</h3>
+      <a href="${game.url}" target="_blank">Play Now</a>
+    `;
+    container.appendChild(card);
+  });
+}
+
+loadGames();
